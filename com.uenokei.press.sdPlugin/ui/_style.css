@@ -1,0 +1,62 @@
+/*
+ * 設定画面 (Property Inspector) の見た目。**5 プラグイン共通**。
+ *
+ * これは**原本**。各プラグインの `<名前>.sdPlugin/ui/_style.css` はこれの写しで、
+ * `tools/pilint.py` が食い違いを見つけて落とす。
+ *
+ * **写しにしてあるのは、Stream Deck が設定画面をどう配るか当てにできないため。**
+ * `.sdPlugin` の外へ張ったシンボリックリンクが辿られる保証が無い
+ * (`streamdeck link` 自体がシンボリックリンクなので、二重になる)。
+ * 写しは drift するのが常なので、**そこを検査で塞ぐ**。
+ *
+ * 書き換えたら:
+ *     python3 tools/pilint.py --sync    # 原本を各プラグインへ配る
+ *
+ * ## 寸法は触らない
+ *
+ * sdpi-components の格子は `95px / 241px` の固定で、こちらからは動かせない。
+ * ラベルは**全角 7 文字 (84px)** まで。詳細は `docs/plugin-dev.md`。
+ */
+
+body { font-family: -apple-system, "Helvetica Neue", sans-serif; }
+
+/* 画面の名前と、一言の説明 */
+.pi-head {
+    display: flex; align-items: center; gap: 8px;
+    margin: 4px 0 10px; padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255,255,255,.12);
+}
+.pi-head b { font-size: 13px; letter-spacing: .02em; }
+.pi-head span { font-size: 11px; opacity: .6; }
+
+/* 本文。**ラベルに入らない説明はここへ出す** */
+.pi-note {
+    margin: 10px 0 4px; padding: 8px 10px;
+    border-left: 3px solid #34C9E3; background: rgba(52,201,227,.07);
+    font-size: 11px; line-height: 1.6; opacity: .9;
+}
+/* 気をつけてほしいこと。**取り消せない操作と、思い違いしやすいところだけ** */
+.pi-note.warn { border-left-color: #F2C879; background: rgba(242,200,121,.07); }
+
+/* 長い説明は畳む */
+details { margin-top: 12px; font-size: 11px; }
+details summary { cursor: pointer; opacity: .75; padding: 4px 0; }
+details p, details ul { line-height: 1.7; opacity: .85; }
+
+code, pre { background: rgba(255,255,255,.08); padding: 1px 4px; border-radius: 3px; }
+pre { padding: 8px 10px; line-height: 1.6; overflow-x: auto; }
+
+/* 上下 2 キーで 1 本にする設定の図。3 つ並べて、繋ぎ目を破線で示す */
+.pi-split {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+    margin: 6px 0 2px; font-size: 10px; text-align: center; opacity: .7;
+}
+.pi-split div { border: 1px solid rgba(255,255,255,.18); border-radius: 4px; padding: 6px 2px; }
+.pi-split .up { border-bottom-style: dashed; }
+.pi-split .lo { border-top-style: dashed; }
+
+/* 書きかたの語彙表 (press の 2 段キー) */
+table.pi-vocab { width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 6px; }
+table.pi-vocab td { padding: 3px 6px 3px 0; vertical-align: top; line-height: 1.5; }
+table.pi-vocab td:first-child { white-space: nowrap; opacity: .95; }
+table.pi-vocab td:last-child { opacity: .7; }

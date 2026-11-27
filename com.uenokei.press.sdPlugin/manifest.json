@@ -1,0 +1,43 @@
+{
+	"Name": "2 段キー",
+	"Version": "0.1.0.0",
+	"Author": "uenokei",
+	"Actions": [
+		{
+			"Name": "2 段キー",
+			"UUID": "com.uenokei.press.dual",
+			"Icon": "imgs/actions/dual/icon",
+			"Tooltip": "短押しと長押しで別のステップ列を走らせる。キーの絵とタイトルは通常どおり自分で設定でき、異常のときだけ上書きされる",
+			"PropertyInspectorPath": "ui/dual.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/dual/key",
+					"TitleAlignment": "middle"
+				}
+			]
+		}
+	],
+	"Category": "2 段キー",
+	"CategoryIcon": "imgs/plugin/category-icon",
+	"CodePath": "bin/plugin.js",
+	"Description": "短押しと長押しで別のステップ列を走らせる汎用キー。キーストロークと MIDI を 1 行 1 ステップで書く",
+	"Icon": "imgs/plugin/marketplace",
+	"SDKVersion": 3,
+	"Software": {
+		"MinimumVersion": "7.1"
+	},
+	"OS": [
+		{
+			"Platform": "mac",
+			"MinimumVersion": "12"
+		}
+	],
+	"Nodejs": {
+		"Version": "24",
+		"Debug": "disabled"
+	},
+	"UUID": "com.uenokei.press"
+}

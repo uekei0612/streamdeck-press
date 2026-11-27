@@ -1,0 +1,57 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+      - run: npm run emulate
+      - run: npm run build
+
+      - name: universal binary
+        run: lipo -archs com.uenokei.press.sdPlugin/bin/midi-io | grep -q x86_64 && lipo -archs com.uenokei.press.sdPlugin/bin/keystroke | grep -q x86_64
+
+      - name: tag matches manifest Version
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          v=$(node -p "require('./com.uenokei.press.sdPlugin/manifest.json').Version")
+          if [ "v$v" != "$GITHUB_REF_NAME" ]; then
+            echo "tag $GITHUB_REF_NAME does not match manifest Version $v"
+            exit 1
+          fi
+
+      - run: npx streamdeck validate com.uenokei.press.sdPlugin
+
+      # pack rewrites manifest.json, so pack a copy
+      - name: pack
+        run: |
+          mkdir -p "$RUNNER_TEMP/pkg" dist
+          cp -R com.uenokei.press.sdPlugin "$RUNNER_TEMP/pkg/"
+          npx streamdeck pack --no-update-check -f -o "$PWD/dist" "$RUNNER_TEMP/pkg/com.uenokei.press.sdPlugin"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: streamDeckPlugin
+          path: dist/*.streamDeckPlugin
+
+      - name: release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/*.streamDeckPlugin --title "2 段キー ${GITHUB_REF_NAME#v}" --generate-notes

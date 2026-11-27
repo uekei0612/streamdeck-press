@@ -1,0 +1,26 @@
+{
+	"$": "図案の芯は「1 つのキーに 2 段ある」こと。上段=短押し / 下段=長押しを、上下 2 本の帯で表し、**長押し側だけ挿し色**にして「長く押すほう」を示す",
+	"$20px": "一覧は 20px。他のプラグインのアイコンと並んでも見分けられること。ここは**帯 2 本の長さが違う**のが目印",
+	"out": "../com.uenokei.press.sdPlugin/imgs",
+	"palette": {
+		"signal": "#4FB286"
+	},
+	"glyphs": {
+		"dual": [
+			{ "rect": [10, 22, 62, 44], "fill": "white" },
+			{ "rect": [10, 56, 90, 78], "fill": "signal" }
+		]
+	},
+	"outputs": [
+		{ "kind": "action-icon", "name": "actions/dual/icon", "glyph": "dual" },
+		{ "kind": "key", "name": "actions/dual/key", "glyph": "dual", "scale": 0.62, "background": "keybg" },
+		{ "kind": "category-icon", "name": "plugin/category-icon", "glyph": "dual" },
+		{
+			"kind": "marketplace",
+			"name": "plugin/marketplace",
+			"glyph": "dual",
+			"scale": 0.6,
+			"background": { "gradient": ["#24282A", "#131516"] }
+		}
+	]
+}

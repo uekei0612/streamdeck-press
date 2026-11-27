@@ -1,0 +1,9 @@
+node_modules/
+*.sdPlugin/bin/
+*.sdPlugin/logs/
+logs/
+.emulate/
+preview.html
+*.streamDeckPlugin
+*.log
+.DS_Store

@@ -1,0 +1,30 @@
+{
+	"name": "press",
+	"version": "0.1.0",
+	"description": "短押しと長押しで別のステップ列を走らせる汎用キー",
+	"private": true,
+	"scripts": {
+		"build": "npm run build:native && rollup -c",
+		"watch": "npm run build:native && rollup -c -w --watch.onEnd=\"streamdeck restart com.uenokei.press\"",
+		"emulate": "rollup -c rollup.emulate.mjs && node .emulate/emulate.js",
+		"build:native": "npm run build:io && npm run build:keystroke",
+		"build:io": "mkdir -p com.uenokei.press.sdPlugin/bin && clang -O2 -Wall -arch arm64 -arch x86_64 -o com.uenokei.press.sdPlugin/bin/midi-io native/midi-io.c -framework CoreMIDI -framework CoreFoundation",
+		"build:keystroke": "mkdir -p com.uenokei.press.sdPlugin/bin && clang -O2 -Wall -arch arm64 -arch x86_64 -o com.uenokei.press.sdPlugin/bin/keystroke native/keystroke.c -framework ApplicationServices -framework CoreFoundation"
+	},
+	"type": "module",
+	"devDependencies": {
+		"@elgato/cli": "^1.7.4",
+		"@rollup/plugin-commonjs": "^29.0.2",
+		"@rollup/plugin-node-resolve": "^15.2.2",
+		"@rollup/plugin-terser": "^1.0.0",
+		"@rollup/plugin-typescript": "^12.1.0",
+		"@tsconfig/node20": "^20.1.2",
+		"@types/node": "~24.1.0",
+		"rollup": "^4.0.2",
+		"tslib": "^2.6.2",
+		"typescript": "^5.2.2"
+	},
+	"dependencies": {
+		"@elgato/streamdeck": "^2.1.0"
+	}
+}

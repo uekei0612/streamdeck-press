@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+
+<head lang="ja">
+    <title>2 段キー</title>
+    <meta charset="utf-8" />
+    <script src="https://sdpi-components.dev/releases/v4/sdpi-components.js"></script>
+    <link rel="stylesheet" href="_style.css" />
+</head>
+
+<body>
+    <div class="pi-head"><b>2 段キー</b><span>押し方ごとに別のことをする</span></div>
+
+    <sdpi-item label="Flow" type="textarea">
+        <sdpi-textarea setting="flowText" rows="12"
+                       placeholder="[press]&#10;cc 1 20 127&#10;&#10;[release]&#10;cc 1 20 0&#10;&#10;[long 500]&#10;key cmd+return"></sdpi-textarea>
+    </sdpi-item>
+
+    <div class="pi-note">
+        <b>[見出し] で押し方を区切り、1 行 1 ステップ</b>で書きます。
+        <code>#</code> から後ろは注記です。
+    </div>
+
+    <details>
+        <summary>見出しの一覧</summary>
+        <table class="pi-vocab">
+            <tr><td><code>[press]</code></td><td>押した瞬間</td></tr>
+            <tr><td><code>[release]</code></td><td>離した瞬間。<b><code>[press]</code> と組にすると「押している間だけ」</b>になる</td></tr>
+            <tr><td><code>[short]</code></td><td>長押しに届く前に離したとき</td></tr>
+            <tr><td><code>[long 500]</code></td><td>押したまま 500ms を跨いだ瞬間（数字は省略可）</td></tr>
+            <tr><td><code>[long-release]</code></td><td>長押しのまま離したとき</td></tr>
+            <tr><td><code>[repeat 500 400]</code></td><td>500ms のあと 400ms ごとにくり返す</td></tr>
+            <tr><td><code>[double]</code></td><td>2 回目を押した瞬間</td></tr>
+            <tr><td><code>[double-long]</code></td><td>2 回目を押したまま長押しした瞬間</td></tr>
+        </table>
+    </details>
+
+    <details>
+        <summary>ステップの一覧</summary>
+        <table class="pi-vocab">
+            <tr><td><code>key cmd+return</code></td><td>キーストローク。修飾キーは <code>cmd</code> / <code>opt</code> / <code>ctrl</code> / <code>shift</code>。キーは名前（<code>return</code> <code>tab</code> <code>space</code> <code>escape</code> <code>up</code> <code>down</code> <code>left</code> <code>right</code>）か番号</td></tr>
+            <tr><td><code>cc 15 17 0</code></td><td>Control Change。ch（1〜16）／CC 番号／値</td></tr>
+            <tr><td><code>pc 15 12</code></td><td>Program Change。ch／プログラム番号</td></tr>
+            <tr><td><code>wait 450</code></td><td>待つ（ミリ秒）</td></tr>
+        </table>
+    </details>
+
+    <div class="pi-note warn">
+        <b><code>[short]</code> と <code>[long]</code> は排他。</b>
+        <b><code>[press]</code> と <code>[long]</code> は両方走ります。</b><br>
+        <b><code>[double]</code> を使うと <code>[short]</code> だけ 250ms 遅れます。</b><br>
+        <b><code>[long]</code> と <code>[repeat]</code> は途中で離しても取り消せません。</b>
+        戻せない操作は <code>[short]</code> か <code>[long-release]</code> へ。
+    </div>
+    <sdpi-item label="Long press">
+        <sdpi-textfield setting="longMs" placeholder="500"></sdpi-textfield>
+    </sdpi-item>
+
+    <sdpi-item label="Repeat">
+        <sdpi-textfield setting="intervalMs" placeholder="400"></sdpi-textfield>
+    </sdpi-item>
+
+    <sdpi-item label="Double">
+        <sdpi-textfield setting="doubleMs" placeholder="250"></sdpi-textfield>
+    </sdpi-item>
+
+    <div class="pi-note">
+        <b>見出しに数字を書かなかったとき</b>の既定値です
+        (<code>[long 800]</code> のように書けば個別に変えられます)。
+    </div>
+
+    <sdpi-item label="Midi Out port">
+        <sdpi-select setting="port" datasource="ports" loading="探しています…"></sdpi-select>
+    </sdpi-item>
+
+    <div class="pi-note">
+        <code>cc</code> / <code>pc</code> を使わないキーでは空のままで構いません。
+    </div>
+
+    <details>
+        <summary>このキーは何をするのか</summary>
+        <p>
+            ステップは上から順に実行し、<b>途中で失敗したらそこで止めます。</b>
+        </p>
+        <p>
+            <b>キーの絵とタイトルは自分で設定できます。</b>プラグインが上書きするのは
+            ポートが無い・送れない・権限が無い・書き損じがある、のときだけです。
+        </p>
+        <p>
+            <b>他のプラグインのアクション（Spotify や OBS など）は割り当てられません。</b>
+            ここで使えるのは上の 4 つだけです。
+        </p>
+    </details>
+
+    <details>
+        <summary>旧い形の設定（短押し / 長押しの 2 欄）</summary>
+        <p>
+            <b>フローが空のときだけ</b>こちらが使われます。<b>前の形で設定したキーを
+            そのまま動かすため</b>のもので、新しく書くならフローに書いてください。
+        </p>
+        <sdpi-item label="短押し" type="textarea">
+            <sdpi-textarea setting="shortText" rows="3"></sdpi-textarea>
+        </sdpi-item>
+        <sdpi-item label="長押し" type="textarea">
+            <sdpi-textarea setting="longText" rows="6"></sdpi-textarea>
+        </sdpi-item>
+        <sdpi-item label="長押しの判定">
+            <sdpi-select setting="mode" default="threshold">
+                <option value="threshold">踏み続けた時点で発動</option>
+                <option value="release">離したときに判定</option>
+                <option value="repeat">押している間くり返す</option>
+            </sdpi-select>
+        </sdpi-item>
+    </details>
+
+</body>
+
+</html>
